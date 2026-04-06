@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التوجيه الدراسي في تونس</title>
+
+<!-- Main Project Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Footer Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT SECTION
+     ═══════════════════════════════════════════════════════════ -->
+<section id="main-content-section" class="content-section visible-section">
+
+<header>
+  <div class="header-flag">
+    <div class="flag-r"></div>
+    <div class="flag-w"></div>
+    <div class="flag-r2"></div>
+  </div>
+  <div class="header-content">
+    <div class="header-top">
+      <!-- TOGGLE: Button to show footer -->
+      <button class="toggle-footer-btn" onclick="toggleToFooter()" aria-label="View contact and footer information">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+        <span>تواصل معنا</span>
+      </button>
+      <div class="emblem">🎓</div>
+      <div>
+        <div class="header-title">التوجيه الدراسي التونسي</div>
+        <div class="header-sub">من الثانوي إلى ما بعد الباكالوريا</div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">البداية</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Welcome -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-card">
+      <span class="welcome-emoji">🇹🇳</span>
+      <h2>مرحباً بك في مستشارك الدراسي!</h2>
+      <p>سنوجهك خطوة بخطوة عبر أسئلة ذكية لمساعدتك في اختيار مسارك الدراسي الأنسب في تونس</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">📊</span>
+        <div class="feature-text">تقييم شامل</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-text">توجيه دقيق</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🏫</span>
+        <div class="feature-text">كل المسارات</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💡</span>
+        <div class="feature-text">نصائح عملية</div>
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-icon">ℹ️</div>
+      <div class="info-box-text">سيستغرق التقييم حوالي <strong>3-5 دقائق</strong>. أجب بصدق للحصول على أفضل توجيه!</div>
+    </div>
+
+    <button class="action-btn" onclick="startGuidance()">🚀 ابدأ التوجيه الدراسي</button>
+  </div>
+
+  <!-- Dynamic question screen -->
+  <div class="screen" id="screen-question">
+    <div class="q-card" id="questionCard">
+      <div class="q-badge"><div class="dot"></div><span id="qBadgeText">السؤال 1</span></div>
+      <div class="q-text" id="qText">السؤال هنا</div>
+      <div class="q-hint" id="qHint"></div>
+      <div id="qOptions"></div>
+    </div>
+    <button class="action-btn" id="nextBtn" onclick="nextQuestion()" disabled>التالي ←</button>
+  </div>
+
+  <!-- Grades screen -->
+  <div class="screen" id="screen-grades">
+    <div class="q-card">
+      <div class="q-badge"><div class="dot"></div><span>المعدلات الدراسية</span></div>
+      <div class="q-text">أدخل معدلاتك التقريبية في المواد الأساسية</div>
+      <div class="q-hint">💡 إذا لم تكن متأكداً، أدخل تقديراً تقريبياً</div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </div>
+    <button class="action-btn" onclick="processGrades()">التالي ←</button>
+  </div>
+
+  <!-- Loading / AI screen -->
+  <div class="screen" id="screen-loading">
+    <div class="q-card">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>جارٍ تحليل إجاباتك وإعداد توصياتك...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results screen -->
+  <div class="screen" id="screen-results">
+    <div class="result-header" id="resultHeader"></div>
+    <div id="resultContent"></div>
+    <div class="restart-row">
+      <button class="action-btn outline" onclick="restart()" style="flex:1">🔄 إعادة التقييم</button>
+    </div>
+  </div>
+
+</main>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER SECTION (Initially Hidden)
+     ═══════════════════════════════════════════════════════════ -->
+<section id="footer-content-section" class="content-section hidden-section" dir="ltr">
+
+  <!-- BACK BUTTON: Return to main content -->
+  <button class="back-to-main-btn" id="backToMainBtn" onclick="toggleToMain()" aria-label="Back to main content">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    <span>Back to Guidance</span>
+  </button>
+
+  <!-- DEV ANALYTICS OVERLAY -->
+  <div id="analytics-overlay">
+    <h4>📊 Footer Events (dev)</h4>
+    <div class="ev-row"><span>CTA Primary</span>   <span id="ev-cta-primary">0</span></div>
+    <div class="ev-row"><span>CTA Secondary</span> <span id="ev-cta-secondary">0</span></div>
+    <div class="ev-row"><span>NL Submit</span>     <span id="ev-nl-submit">0</span></div>
+    <div class="ev-row"><span>Footer Reach</span>  <span id="ev-footer-reach">—</span></div>
+    <div class="ev-row"><span>Scroll Depth</span>  <span id="ev-scroll-depth">0%</span></div>
+    <div class="ev-row"><span>A/B Variant</span>   <span id="ev-ab-variant">—</span></div>
+    <div class="ev-row"><span>NL CTR</span>        <span id="ev-nl-ctr">—</span></div>
+  </div>
+
+  <!-- CTA BAND -->
+  <section class="footer-cta-band" id="cta-band" aria-label="Call to action">
+    <div class="cta-inner">
+
+      <div class="scroll-depth-badge" id="scroll-badge">
+        <svg viewBox="0 0 12 12"><path d="M6 1l1.2 2.6L10 4.2l-2 2 .5 2.8L6 7.7l-2.5 1.3.5-2.8-2-2 2.8-.6z"/></svg>
+        You've seen the full picture — now let's talk
+      </div>
+
+      <p class="cta-eyebrow">Let's work together</p>
+
+      <!-- Variant A: Two CTAs -->
+      <div class="cta-variant" id="variant-a">
+        <h2 class="cta-headline" id="cta-headline">Get your free consultation in 24h</h2>
+        <p class="cta-sub" id="cta-sub">
+          Tell me what you're building — I'll give you an honest assessment,
+          a clear scope, and a real next step. No commitment required.
+        </p>
+        <div class="cta-actions" id="cta-actions-a">
+          <a href="#" class="cta-btn-primary"
+             data-track="cta-primary" data-variant="A">
+            Book a free call
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="cta-btn-secondary"
+             data-track="cta-secondary" data-variant="A">
+            See my work →
+          </a>
+        </div>
+      </div>
+
+      <!-- Variant B: Single CTA -->
+      <div class="cta-variant" id="variant-b">
+        <h2 class="cta-headline">Start your project — free, no commitment</h2>
+        <p class="cta-sub">
+          15-minute call. You describe the problem.
+          I tell you if I can help and what it would take.
+        </p>
+        <div class="cta-actions single">
+          <a href="#" class="cta-btn-primary"
+             data-track="cta-primary" data-variant="B">
+            Book 15-min call
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="cta-note" id="cta-availability-note">
+        <span class="cta-note-dot" aria-hidden="true"></span>
+        <span id="cta-avail-text">Currently available for new projects</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN FOOTER -->
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div class="footer-top">
+
+        <!-- Brand -->
+        <div>
+          <a href="#" class="brand-name">MECHERGUI SAIF DINE (EL 7ADAD)</a>
+          <p class="brand-tagline">
+            Thoughtful digital products built for growth — crafted with precision,
+            delivered with clarity.
+          </p>
+
+          <div class="trust-row">
+            <a href="#portfolio" class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              12 case studies
+            </a>
+            <span class="avail-badge">
+              <span class="avail-dot" aria-hidden="true"></span>
+              Open to projects
+            </span>
+          </div>
+
+          <nav class="social-row" aria-label="Social media">
+            <a href="https://www.linkedin.com/home?originalSubdomain=tn" class="social-link" aria-label="LinkedIn" data-track="social-linkedin">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/mechrghisayfidin-web" class="social-link" aria-label="GitHub" data-track="social-github">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram" data-track="social-instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" style="fill:var(--bg-surface)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" style="fill:none;stroke:var(--bg-surface);stroke-width:2;stroke-linecap:round"/></svg>
+            </a>
+            <a href="mailto:mechrghisayfidin@gmail.com" class="social-link" aria-label="Email" data-track="social-email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" style="fill:none;stroke:var(--bg-surface);stroke-width:2"/></svg>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <p class="nl-eyebrow">Newsletter</p>
+          <h3 class="nl-heading">Insights that move the needle</h3>
+
+          <div class="nl-magnet">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Free: The 2025 UX Conversion Checklist (PDF, 12 pages)
+          </div>
+
+          <p class="nl-value">
+            Bi-weekly breakdowns on product design, UX patterns & growth —
+            for founders and builders who ship.
+          </p>
+          <p class="nl-proof">
+            <svg viewBox="0 0 12 12"><path d="M10 3L5 8 2 5"/></svg>
+            2,400+ readers · one email every two weeks · unsubscribe in one click
+          </p>
+
+          <div>
+            <div class="nl-form">
+              <input type="email" class="nl-input" id="nl-email"
+                placeholder="you@company.com"
+                aria-label="Email address" autocomplete="email" />
+              <button class="nl-btn" id="nl-btn" type="button"
+                aria-label="Subscribe and get the free PDF"
+                data-track="nl-subscribe">
+                <span class="nl-btn-text">Get PDF →</span>
+                <span class="nl-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="nl-error-msg" id="nl-error" role="alert" aria-live="polite">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="var(--error)"><circle cx="6" cy="6" r="5"/><path d="M6 3v3M6 8v.5" stroke="var(--bg-deep)" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Please enter a valid email address.
+            </p>
+          </div>
+
+          <p class="nl-disclaimer">No spam. No tracking pixels. Free forever.</p>
+        </div>
+
+      </div>
+
+      <div class="footer-mid">
+        <div>
+          <p class="col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="#" data-track="nav-about">About</a></li>
+            <li><a href="#" data-track="nav-work">Work</a></li>
+            <li><a href="#" data-track="nav-services">Services</a></li>
+            <li><a href="#" data-track="nav-testimonials">Testimonials</a></li>
+            <li><a href="#" data-track="nav-blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="col-title">Resources</p>
+          <ul class="footer-links">
+            <li><a href="#" data-track="nav-cases">Case Studies</a></li>
+            <li><a href="#" data-track="nav-docs">Documentation</a></li>
+            <li><a href="#" data-track="nav-faq">FAQ</a></li>
+            <li><a href="#" data-track="nav-careers">Careers</a></li>
+            <li><a href="#" data-track="nav-press">Press Kit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="col-title">Contact</p>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </div>
+            <div>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+21628788491" class="contact-value" data-track="contact-phone">+216 28788491</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" style="fill:none;stroke:var(--bg-surface);stroke-width:1.5"/></svg>
+            </div>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:mechrghisayfidin@gmail.com" class="contact-value" data-track="contact-email">mechrghisayfidin@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" style="fill:var(--bg-surface)"/></svg>
+            </div>
+            <div>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">TUNISIA | BIZERTE</span>
+            </div>
+          </div>
+
+          <div class="response-note">
+            <span class="response-dot" aria-hidden="true"></span>
+            <span id="response-time-msg">Replies within 24h — no commitment required</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom-wrap">
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span id="year"></span> <a href="#">MECHERGUI SAIF DINE (EL 7ADAD)</a>. All rights reserved.
+        </p>
+        <nav class="legal-links" aria-label="Legal">
+          <a href="#" data-track="legal-privacy">Privacy Policy</a>
+          <a href="#" data-track="legal-terms">Terms of Use</a>
+          <a href="#" data-track="legal-cookies">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="backToTop"
+     aria-label="Scroll back to top" role="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </a>
+
+</section>
+
+
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
