@@ -37,13 +37,28 @@
             <span class="badge-dot"></span>
             التوجيه الدراسي التونسي
           </div>
-          <button class="btn-to-footer" onclick="document.getElementById('site-footer').scrollIntoView({behavior:'smooth'})" aria-label="تواصل معنا">
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-              <rect x="1.5" y="3" width="12" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M1.5 5L7.5 9 13.5 5" stroke="currentColor" stroke-width="1.1"/>
-            </svg>
-            <span>تواصل</span>
-          </button>
+          <div class="header-actions">
+            <button class="btn-bg-toggle" id="btn-bg-toggle" aria-label="تغيير الخلفية" title="تأثير خفيف">
+              <svg class="icon-webgl" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="7.5" cy="7.5" r="2" fill="currentColor" opacity="0.5"/>
+                <path d="M7.5 2v1M7.5 12v1M2 7.5h1M12 7.5h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-css" width="15" height="15" viewBox="0 0 15 15" fill="none" style="display:none">
+                <path d="M2 4c0 0 2-1.5 5.5-1.5S13 4 13 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M2 7.5c0 0 2-1.5 5.5-1.5S13 7.5 13 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M2 11c0 0 2-1.5 5.5-1.5S13 11 13 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <span class="btn-bg-label">خفيف</span>
+            </button>
+            <button class="btn-to-footer" onclick="document.getElementById('site-footer').scrollIntoView({behavior:'smooth'})" aria-label="تواصل معنا">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                <rect x="1.5" y="3" width="12" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1.5 5L7.5 9 13.5 5" stroke="currentColor" stroke-width="1.1"/>
+              </svg>
+              <span>تواصل</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -396,6 +411,7 @@
 
   <!-- Scripts -->
   <script src="webgl-bg.js"></script>
+  <script src="css-bg.js"></script>
   <script src="script.js"></script>
 
 </body>

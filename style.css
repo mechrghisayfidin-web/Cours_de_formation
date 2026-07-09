@@ -1327,3 +1327,37 @@ body {
   color: var(--ember);
   background: var(--ember-glow);
 }
+
+/* ── Background toggle button ── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-bg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--smoke-rim);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-ar);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-bg-toggle:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,137,26,0.06);
+}
+
+.btn-bg-toggle svg {
+  flex-shrink: 0;
+}
